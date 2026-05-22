@@ -17,6 +17,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
+// Root route
+app.get("/", (req, res) => {
+  res.status(200).json({ success: true, message: "Dr.Help Hospital API is running 🚀" });
+});
+
 // Health check
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok" });
